@@ -10,9 +10,10 @@ import androidx.room.TypeConverters;
 import com.hynguyen.chitieucanhan.mdel.ChiTieu;
 import com.hynguyen.chitieucanhan.mdel.DanhMuc;
 import com.hynguyen.chitieucanhan.mdel.LoaiTienTe;
+import com.hynguyen.chitieucanhan.mdel.ThucQuy;
 import com.hynguyen.chitieucanhan.mdel.ViTien;
 
-@Database(entities = {DanhMuc.class, LoaiTienTe.class, ViTien.class, ChiTieu.class}, version = 1, exportSchema = false)
+@Database(entities = {DanhMuc.class, LoaiTienTe.class, ViTien.class, ChiTieu.class, ThucQuy.class}, version = 2, exportSchema = false)
 @TypeConverters(Converter.class)
 public abstract class AppDatabase extends RoomDatabase {
     public abstract DanhMucDao danhMucDao();
@@ -22,6 +23,8 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract ViTienDao viTienDao();
 
     public abstract ChiTieuDao chiTieuDao();
+
+    public abstract ThucQuyDao thucQuyDao();
 
     private static volatile AppDatabase INSTANCE;
 
@@ -33,6 +36,7 @@ public abstract class AppDatabase extends RoomDatabase {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(), AppDatabase.class, "database")
                             .createFromAsset("database/database")
                             .allowMainThreadQueries()
+                            .fallbackToDestructiveMigration()
                             .build();
                 }
             }

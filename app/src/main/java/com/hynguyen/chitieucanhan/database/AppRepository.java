@@ -8,6 +8,7 @@ import androidx.lifecycle.LiveData;
 import com.hynguyen.chitieucanhan.mdel.ChiTieu;
 import com.hynguyen.chitieucanhan.mdel.DanhMuc;
 import com.hynguyen.chitieucanhan.mdel.LoaiTienTe;
+import com.hynguyen.chitieucanhan.mdel.ThucQuy;
 import com.hynguyen.chitieucanhan.mdel.ViTien;
 
 import java.util.List;
@@ -40,6 +41,11 @@ public class AppRepository {
     private LiveData<List<ChiTieu>> xuatKhoanThuLive;
     private LiveData<List<ChiTieu>> xuatKhoanChiLive;
 
+    //Thực Quỹ
+    private ThucQuyDao thucQuyDao;
+    private LiveData<ThucQuy> xuatThucQuyLive;
+    private ThucQuy thucQuyHienTai;
+
     public AppRepository(Application application) {
         AppDatabase appDatabase = AppDatabase.getInstance(application);
         //Danh mục
@@ -66,6 +72,11 @@ public class AppRepository {
         xuatChiTieuLiveLimit5 = chiTieuDao.xuatChiTieuLiveLimit5();
         xuatKhoanThuLive = chiTieuDao.xuatKhoanThuLive();
         xuatKhoanChiLive = chiTieuDao.xuatKhoanChiLive();
+
+        //Thực Quỹ
+        thucQuyDao = appDatabase.thucQuyDao();
+        xuatThucQuyLive = thucQuyDao.xuatThucQuyHienTai();
+        thucQuyHienTai = thucQuyDao.layThucQuyHienTai();
     }
 
     //Danh mục
@@ -327,5 +338,90 @@ public class AppRepository {
 
     public LiveData<List<ChiTieu>> xuatKhoanThuLive() {
         return xuatKhoanThuLive;
+    }
+
+    //Thực Quỹ
+    public void themThucQuy(ThucQuy thucQuy) {
+        new ThemThucQuyAsyncTask(thucQuyDao).execute(thucQuy);
+    }
+
+    private static class ThemThucQuyAsyncTask extends AsyncTask<ThucQuy, Void, Void> {
+        private ThucQuyDao thucQuyDao;
+
+        private ThemThucQuyAsyncTask(ThucQuyDao thucQuyDao) {
+            this.thucQuyDao = thucQuyDao;
+        }
+
+        @Override
+        protected Void doInBackground(ThucQuy... thucQuys) {
+            thucQuyDao.themThucQuy(thucQuys[0]);
+            return null;
+        }
+    }
+
+    public void capNhatThucQuy(ThucQuy thucQuy) {
+        new CapNhatThucQuyAsyncTask(thucQuyDao).execute(thucQuy);
+    }
+
+    private static class CapNhatThucQuyAsyncTask extends AsyncTask<ThucQuy, Void, Void> {
+        private ThucQuyDao thucQuyDao;
+
+        private CapNhatThucQuyAsyncTask(ThucQuyDao thucQuyDao) {
+            this.thucQuyDao = thucQuyDao;
+        }
+
+        @Override
+        protected Void doInBackground(ThucQuy... thucQuys) {
+            thucQuyDao.capNhatThucQuy(thucQuys[0]);
+            return null;
+        }
+    }
+
+    public void napTien(double soTien, String ngayCapNhat) {
+        new NapTienAsyncTask(thucQuyDao).execute(soTien, ngayCapNhat);
+    }
+
+    private static class NapTienAsyncTask extends AsyncTask<Object, Void, Void> {
+        private ThucQuyDao thucQuyDao;
+
+        private NapTienAsyncTask(ThucQuyDao thucQuyDao) {
+            this.thucQuyDao = thucQuyDao;
+        }
+
+        @Override
+        protected Void doInBackground(Object... params) {
+            double soTien = (Double) params[0];
+            String ngayCapNhat = (String) params[1];
+            thucQuyDao.napTien(soTien, ngayCapNhat);
+            return null;
+        }
+    }
+
+    public void truTien(double soTien, String ngayCapNhat) {
+        new TruTienAsyncTask(thucQuyDao).execute(soTien, ngayCapNhat);
+    }
+
+    private static class TruTienAsyncTask extends AsyncTask<Object, Void, Void> {
+        private ThucQuyDao thucQuyDao;
+
+        private TruTienAsyncTask(ThucQuyDao thucQuyDao) {
+            this.thucQuyDao = thucQuyDao;
+        }
+
+        @Override
+        protected Void doInBackground(Object... params) {
+            double soTien = (Double) params[0];
+            String ngayCapNhat = (String) params[1];
+            thucQuyDao.truTien(soTien, ngayCapNhat);
+            return null;
+        }
+    }
+
+    public LiveData<ThucQuy> xuatThucQuyLive() {
+        return xuatThucQuyLive;
+    }
+
+    public ThucQuy layThucQuyHienTai() {
+        return thucQuyHienTai;
     }
 }

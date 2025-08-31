@@ -9,6 +9,7 @@ import androidx.lifecycle.LiveData;
 import com.hynguyen.chitieucanhan.mdel.ChiTieu;
 import com.hynguyen.chitieucanhan.mdel.DanhMuc;
 import com.hynguyen.chitieucanhan.mdel.LoaiTienTe;
+import com.hynguyen.chitieucanhan.mdel.ThucQuy;
 import com.hynguyen.chitieucanhan.mdel.ViTien;
 
 import org.jetbrains.annotations.NotNull;
@@ -40,6 +41,9 @@ public class AppViewModel extends AndroidViewModel {
     private LiveData<List<ChiTieu>> tatCaKhoanChi;
     private LiveData<List<ChiTieu>> tatCaKhoanThu;
 
+    //Thực Quỹ
+    private LiveData<ThucQuy> thucQuyLive;
+
     public AppViewModel(@NonNull @NotNull Application application) {
         super(application);
         repository = new AppRepository(application);
@@ -59,11 +63,13 @@ public class AppViewModel extends AndroidViewModel {
         tatCaViTien = repository.xuatViTienLive();
 
         //Chi tiêu
-        xuatChiTieu = repository.xuatChiTieu();
         tatCaChiTieu = repository.xuatChiTieuLive();
         tatCaChiTieuLimit5 = repository.xuatChiTieuLiveLimit5();
-        tatCaKhoanChi = repository.xuatKhoanThuLive();
-        tatCaKhoanThu = repository.xuatKhoanChiLive();
+        tatCaKhoanThu = repository.xuatKhoanThuLive();
+        tatCaKhoanChi = repository.xuatKhoanChiLive();
+
+        //Thực Quỹ
+        thucQuyLive = repository.xuatThucQuyLive();
     }
 
     //Danh mục
@@ -171,5 +177,30 @@ public class AppViewModel extends AndroidViewModel {
 
     public LiveData<List<ChiTieu>> tatCaKhoanChi() {
         return tatCaKhoanChi;
+    }
+
+    //Thực Quỹ
+    public void themThucQuy(ThucQuy thucQuy) {
+        repository.themThucQuy(thucQuy);
+    }
+
+    public void capNhatThucQuy(ThucQuy thucQuy) {
+        repository.capNhatThucQuy(thucQuy);
+    }
+
+    public void napTien(double soTien, String ngayCapNhat) {
+        repository.napTien(soTien, ngayCapNhat);
+    }
+
+    public void truTien(double soTien, String ngayCapNhat) {
+        repository.truTien(soTien, ngayCapNhat);
+    }
+
+    public LiveData<ThucQuy> layThucQuy() {
+        return thucQuyLive;
+    }
+
+    public ThucQuy layThucQuyHienTai() {
+        return repository.layThucQuyHienTai();
     }
 }
