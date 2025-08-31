@@ -92,30 +92,49 @@ public class CaiDatFragment extends Fragment implements View.OnClickListener {
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.txtDanhMuc:
-                startActivity(new Intent(getActivity(), DanhMucActivity.class));
-                break;
-            case R.id.txtViTien:
-                startActivity(new Intent(getActivity(), ViTienActivity.class));
-                break;
-            case R.id.txtThucQuy:
-                // TODO: Thêm Activity hoặc xử lý cho Thực quỹ
-                startActivity(new Intent(getActivity(), ThucQuyActivity.class));
-                break;
+        try {
+            switch (v.getId()) {
+                case R.id.txtDanhMuc:
+                    if (getActivity() != null) {
+                        startActivity(new Intent(getActivity(), DanhMucActivity.class));
+                    }
+                    break;
+                case R.id.txtViTien:
+                    if (getActivity() != null) {
+                        startActivity(new Intent(getActivity(), ViTienActivity.class));
+                    }
+                    break;
+                case R.id.txtThucQuy:
+                    if (getActivity() != null) {
+                        startActivity(new Intent(getActivity(), ThucQuyActivity.class));
+                    }
+                    break;
             case R.id.rlLoaiTienTe:
-                showBottomSheetLoaiTienTe();
-                break;
-            case  R.id.txtDangxuat:FirebaseAuth.getInstance().signOut();startActivity(new Intent(getActivity(), home.class));
-                break;
-            case R.id.txtProfile:
-                startActivity(new Intent(getActivity(), profilenew.class));
-                break;
-            case R.id.txtReport:
-                Intent intent = new Intent(getActivity(), ReportActivity.class);
-                startActivity(intent);
-
-
+                    showBottomSheetLoaiTienTe();
+                    break;
+                case R.id.txtDangxuat:
+                    FirebaseAuth.getInstance().signOut();
+                    if (getActivity() != null) {
+                        startActivity(new Intent(getActivity(), home.class));
+                    }
+                    break;
+                case R.id.txtProfile:
+                    if (getActivity() != null) {
+                        startActivity(new Intent(getActivity(), profilenew.class));
+                    }
+                    break;
+                case R.id.txtReport:
+                    if (getActivity() != null) {
+                        Intent intent = new Intent(getActivity(), ReportActivity.class);
+                        startActivity(intent);
+                    }
+                    break;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            if (getContext() != null) {
+                Toast.makeText(getContext(), "Có lỗi xảy ra: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            }
         }
     }
 

@@ -13,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.android.volley.Request;
@@ -25,6 +26,7 @@ import com.bumptech.glide.Glide;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.hynguyen.chitieucanhan.R;
 import com.hynguyen.chitieucanhan.database.AppViewModel;
+import com.hynguyen.chitieucanhan.database.ThucQuy;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -41,6 +43,7 @@ public class ThucQuyActivity extends AppCompatActivity implements View.OnClickLi
     private TextView txtSoTienThucQuy;
     private Button btnNapTien, btnTruTien, btnKiemTra;
     private ImageView imgQRCode;
+    private AppViewModel appViewModel;
 
     private long soTienThucQuy = 0;
     private String cassoApiKey = "AK_CS.740d47f085ce11f0822589def7417bea.lV2sT1ANh0QBhEidiTxSxG9wDYS5hm9VpJnx69Gp7LMOfS7TzlpPInsnfUFnv5lNUWwToytZ";
@@ -50,11 +53,16 @@ public class ThucQuyActivity extends AppCompatActivity implements View.OnClickLi
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_thuc_quy);
+        try {
+            setContentView(R.layout.activity_thuc_quy);
 
-        initViews();
-        setupToolbar();
-        setupData();
+            initViews();
+            setupToolbar();
+            loadThucQuyData();
+        } catch (Exception e) {
+            e.printStackTrace();
+            finish();
+        }
     }
 
     private void initViews() {
@@ -71,6 +79,7 @@ public class ThucQuyActivity extends AppCompatActivity implements View.OnClickLi
 
         numberFormat = NumberFormat.getNumberInstance(Locale.getDefault());
         requestQueue = Volley.newRequestQueue(this);
+        appViewModel = new ViewModelProvider(this).get(AppViewModel.class);
     }
 
     private void setupToolbar() {
@@ -82,15 +91,25 @@ public class ThucQuyActivity extends AppCompatActivity implements View.OnClickLi
         });
     }
 
-    private void setupData() {
-        // Load số tiền thực quỹ từ SharedPreferences
-        soTienThucQuy = getSharedPreferences("ThucQuy", MODE_PRIVATE)
-                .getLong("soTien", 0);
-        updateSoTienDisplay();
-    }
-
-    private void updateSoTienDisplay() {
-        txtSoTienThucQuy.setText(numberFormat.format(soTienThucQuy) + " VNĐ");
+    private void loadThucQuyData() {
+        try {
+            if (appViewModel != null) {
+                appViewModel.getThucQuy().observe(this, new Observer<ThucQuy>() {
+                    @Override
+                    public void onChanged(ThucQuy thucQuy) {
+                        if (thucQuy != null) {
+                            NumberFormat numberFormat = NumberFormat.getInstance(new Locale("vi", "VN"));
+                            txtSoTienThucQuy.setText(numberFormat.format(thucQuy.getSoTien()) + " VND");
+                        } else {
+                            txtSoTienThucQuy.setText("0 VND");
+                        }
+                    }
+                });
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            txtSoTienThucQuy.setText("0 VND");
+        }
     }
 
     private void saveSoTien() {

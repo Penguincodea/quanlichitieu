@@ -36,7 +36,9 @@
             android:exported="false" />
         <activity
             android:name=".activity.ThucQuyActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.ChiTieuCaNhan" />
         <activity android:name=".activity.DanhMucActivity" />
         <activity android:name=".home">
             <intent-filter>

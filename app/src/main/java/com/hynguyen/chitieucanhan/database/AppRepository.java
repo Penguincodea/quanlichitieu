@@ -360,20 +360,12 @@ public class AppRepository {
     }
 
     public void capNhatThucQuy(ThucQuy thucQuy) {
-        new CapNhatThucQuyAsyncTask(thucQuyDao).execute(thucQuy);
-    }
-
-    private static class CapNhatThucQuyAsyncTask extends AsyncTask<ThucQuy, Void, Void> {
-        private ThucQuyDao thucQuyDao;
-
-        private CapNhatThucQuyAsyncTask(ThucQuyDao thucQuyDao) {
-            this.thucQuyDao = thucQuyDao;
-        }
-
-        @Override
-        protected Void doInBackground(ThucQuy... thucQuys) {
-            thucQuyDao.capNhatThucQuy(thucQuys[0]);
-            return null;
+        try {
+            if (thucQuy != null) {
+                thucQuyDao.capNhatThucQuy(thucQuy);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
@@ -418,7 +410,12 @@ public class AppRepository {
     }
 
     public LiveData<ThucQuy> xuatThucQuyLive() {
-        return xuatThucQuyLive;
+        try {
+            return thucQuyDao.xuatThucQuyHienTai();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     public ThucQuy layThucQuyHienTai() {
