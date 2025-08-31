@@ -2,3 +2,15 @@ modules = ["java-graalvm22.3"]
 
 [nix]
 channel = "stable-25_05"
+
+[workflows]
+runButton = "Build Android App"
+
+[[workflows.workflow]]
+name = "Build Android App"
+author = 47073379
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd app && ./gradlew assembleDebug"

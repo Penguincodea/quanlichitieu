@@ -1,4 +1,3 @@
-
 package com.hynguyen.chitieucanhan.activity;
 
 import android.app.AlertDialog;
@@ -14,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
@@ -24,6 +24,7 @@ import com.android.volley.toolbox.Volley;
 import com.bumptech.glide.Glide;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.hynguyen.chitieucanhan.R;
+import com.hynguyen.chitieucanhan.database.AppViewModel;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -35,27 +36,27 @@ import java.util.Locale;
 import es.dmoral.toasty.Toasty;
 
 public class ThucQuyActivity extends AppCompatActivity implements View.OnClickListener {
-    
+
     private MaterialToolbar tbThucQuy;
     private TextView txtSoTienThucQuy;
     private Button btnNapTien, btnTruTien, btnKiemTra;
     private ImageView imgQRCode;
-    
+
     private long soTienThucQuy = 0;
     private String cassoApiKey = "AK_CS.740d47f085ce11f0822589def7417bea.lV2sT1ANh0QBhEidiTxSxG9wDYS5hm9VpJnx69Gp7LMOfS7TzlpPInsnfUFnv5lNUWwToytZ";
     private NumberFormat numberFormat;
     private RequestQueue requestQueue;
-    
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_thuc_quy);
-        
+
         initViews();
         setupToolbar();
         setupData();
     }
-    
+
     private void initViews() {
         tbThucQuy = findViewById(R.id.tbThucQuy);
         txtSoTienThucQuy = findViewById(R.id.txtSoTienThucQuy);
@@ -63,15 +64,15 @@ public class ThucQuyActivity extends AppCompatActivity implements View.OnClickLi
         btnTruTien = findViewById(R.id.btnTruTien);
         btnKiemTra = findViewById(R.id.btnKiemTra);
         imgQRCode = findViewById(R.id.imgQRCode);
-        
+
         btnNapTien.setOnClickListener(this);
         btnTruTien.setOnClickListener(this);
         btnKiemTra.setOnClickListener(this);
-        
+
         numberFormat = NumberFormat.getNumberInstance(Locale.getDefault());
         requestQueue = Volley.newRequestQueue(this);
     }
-    
+
     private void setupToolbar() {
         tbThucQuy.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
@@ -80,25 +81,25 @@ public class ThucQuyActivity extends AppCompatActivity implements View.OnClickLi
             }
         });
     }
-    
+
     private void setupData() {
         // Load số tiền thực quỹ từ SharedPreferences
         soTienThucQuy = getSharedPreferences("ThucQuy", MODE_PRIVATE)
                 .getLong("soTien", 0);
         updateSoTienDisplay();
     }
-    
+
     private void updateSoTienDisplay() {
         txtSoTienThucQuy.setText(numberFormat.format(soTienThucQuy) + " VNĐ");
     }
-    
+
     private void saveSoTien() {
         getSharedPreferences("ThucQuy", MODE_PRIVATE)
                 .edit()
                 .putLong("soTien", soTienThucQuy)
                 .apply();
     }
-    
+
     @Override
     public void onClick(View v) {
         switch (v.getId()) {
@@ -113,18 +114,18 @@ public class ThucQuyActivity extends AppCompatActivity implements View.OnClickLi
                 break;
         }
     }
-    
+
     private void showNapTienDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         View view = getLayoutInflater().inflate(R.layout.dialog_nap_tien, null);
-        
+
         EditText edtSoTien = view.findViewById(R.id.edtSoTienNap);
         Button btnXacNhan = view.findViewById(R.id.btnXacNhanNap);
         Button btnHuy = view.findViewById(R.id.btnHuyNap);
         ImageView imgQR = view.findViewById(R.id.imgQRNap);
-        
+
         AlertDialog dialog = builder.setView(view).create();
-        
+
         btnXacNhan.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -151,27 +152,27 @@ public class ThucQuyActivity extends AppCompatActivity implements View.OnClickLi
                 }
             }
         });
-        
+
         btnHuy.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 dialog.dismiss();
             }
         });
-        
+
         dialog.show();
     }
-    
+
     private void showTruTienDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         View view = getLayoutInflater().inflate(R.layout.dialog_tru_tien, null);
-        
+
         EditText edtSoTien = view.findViewById(R.id.edtSoTienTru);
         Button btnXacNhan = view.findViewById(R.id.btnXacNhanTru);
         Button btnHuy = view.findViewById(R.id.btnHuyTru);
-        
+
         AlertDialog dialog = builder.setView(view).create();
-        
+
         btnXacNhan.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -200,24 +201,24 @@ public class ThucQuyActivity extends AppCompatActivity implements View.OnClickLi
                 }
             }
         });
-        
+
         btnHuy.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 dialog.dismiss();
             }
         });
-        
+
         dialog.show();
     }
-    
+
     private String generateVietQRUrl(long amount) {
         return "https://api.vietqr.io/image/970448-0816122932-Of482RL.jpg?accountName=VI%20TRUNG%20VIET&amount=" + amount + "&addInfo=ThucQuy";
     }
-    
+
     private void kiemTraBienDongSoDu() {
         String url = "https://oauth.casso.vn/v2/transactions";
-        
+
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONObject>() {
                     @Override
@@ -229,7 +230,7 @@ public class ThucQuyActivity extends AppCompatActivity implements View.OnClickLi
                                 JSONObject latestTransaction = transactions.getJSONObject(0);
                                 long amount = latestTransaction.getLong("amount");
                                 String description = latestTransaction.getString("description");
-                                
+
                                 // Kiểm tra nếu giao dịch có chứa "ThucQuy"
                                 if (description.contains("ThucQuy")) {
                                     soTienThucQuy += amount;
@@ -260,7 +261,11 @@ public class ThucQuyActivity extends AppCompatActivity implements View.OnClickLi
                 return headers;
             }
         };
-        
+
         requestQueue.add(request);
+    }
+
+    private String formatMoney(long money) {
+        return String.format("%,d", money).replace(',', '.');
     }
 }

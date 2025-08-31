@@ -1,5 +1,12 @@
 <resources>
-    <string name="app_name">Chi tiêu cá nhân</string>
+    <string name="app_name">Chi Tiêu Cá Nhân</string>
+    <string name="thuc_quy">Thực quỹ</string>
+    <string name="nap_tien">Nạp tiền</string>
+    <string name="tru_tien">Trừ tiền</string>
+    <string name="kiem_tra_giao_dich">Kiểm tra giao dịch</string>
+    <string name="nhap_so_tien">Nhập số tiền</string>
+    <string name="xac_nhan">Xác nhận</string>
+    <string name="huy">Hủy</string>
     <string name="expense_manager">Quản lý chi tiêu</string>
     <string name="income">Thu nhập</string>
     <string name="expense">Chi tiêu</string>
