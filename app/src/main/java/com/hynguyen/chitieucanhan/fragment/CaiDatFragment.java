@@ -18,9 +18,10 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.hynguyen.chitieucanhan.R;
 import com.hynguyen.chitieucanhan.activity.DanhMucActivity;
+import com.hynguyen.chitieucanhan.activity.ThucQuyActivity;
+import com.hynguyen.chitieucanhan.activity.ViTienActivity;
 import com.hynguyen.chitieucanhan.activity.ReportActivity;
 import com.hynguyen.chitieucanhan.pprofile3;
-import com.hynguyen.chitieucanhan.activity.ViTienActivity;
 import com.hynguyen.chitieucanhan.database.AppViewModel;
 import com.hynguyen.chitieucanhan.mdel.LoaiTienTe;
 import com.hynguyen.chitieucanhan.home;
@@ -100,7 +101,7 @@ public class CaiDatFragment extends Fragment implements View.OnClickListener {
                 break;
             case R.id.txtThucQuy:
                 // TODO: Thêm Activity hoặc xử lý cho Thực quỹ
-                Toast.makeText(getContext(), "Chức năng Thực quỹ đang được phát triển", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(getActivity(), ThucQuyActivity.class));
                 break;
             case R.id.rlLoaiTienTe:
                 showBottomSheetLoaiTienTe();

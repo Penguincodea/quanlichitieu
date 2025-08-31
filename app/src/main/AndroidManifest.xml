@@ -2,8 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.hynguyen.chitieucanhan">
 
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
@@ -29,7 +31,12 @@
             android:exported="false" />
 
         <activity android:name=".activity.ThemChiTieuActivity" />
-        <activity android:name=".activity.ViTienActivity" />
+        <activity
+            android:name=".activity.ViTienActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ThucQuyActivity"
+            android:exported="false" />
         <activity android:name=".activity.DanhMucActivity" />
         <activity android:name=".home">
             <intent-filter>
