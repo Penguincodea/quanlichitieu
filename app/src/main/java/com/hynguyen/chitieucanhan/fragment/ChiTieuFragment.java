@@ -76,7 +76,7 @@ public class ChiTieuFragment extends Fragment {
     private TextView txtTongChiTrongNgay;
     private TextView txtHieuThuChi;
     private LiveData<LoaiTienTe> loaiTienTeLiveData;
-    private String loaiTienTe;
+    private LoaiTienTe loaiTienTe = new LoaiTienTe(); // Khởi tạo mặc định
     private long tongThu;
     private long tongChi;
 
@@ -114,7 +114,18 @@ public class ChiTieuFragment extends Fragment {
         txtTongThuTrongNgay = view.findViewById(R.id.txtTongThuTrongNgay);
         txtTongChiTrongNgay = view.findViewById(R.id.txtTongChiTrongNgay);
         txtHieuThuChi = view.findViewById(R.id.txtHieuThuChi);
-        loaiTienTe = appViewModel.loaiTienTe().getName();
+        // Lấy loại tiền tệ hiện tại (giả sử có method này)
+        appViewModel.loaiTienTeHienTai().observe(getViewLifecycleOwner(), loaiTienTe -> {
+            if (loaiTienTe != null) {
+                this.loaiTienTe = loaiTienTe;
+                txtLoaiTienTe.setText(loaiTienTe.getName());
+            } else {
+                // Khởi tạo mặc định nếu null
+                this.loaiTienTe = new LoaiTienTe();
+                this.loaiTienTe.setName("VND");
+                txtLoaiTienTe.setText("VND");
+            }
+        });
         xuLyThongKeSoLieuThuChi();
 
         //LiveData
@@ -152,7 +163,18 @@ public class ChiTieuFragment extends Fragment {
         loaiTienTeLiveData.observe(getActivity(), new Observer<LoaiTienTe>() {
             @Override
             public void onChanged(LoaiTienTe tienTe) {
-                loaiTienTe = tienTe.getName();
+                // Lấy loại tiền tệ hiện tại (giả sử có method này)
+                appViewModel.loaiTienTeHienTai().observe(getViewLifecycleOwner(), loaiTienTe -> {
+                    if (loaiTienTe != null) {
+                        this.loaiTienTe = loaiTienTe;
+                        txtLoaiTienTe.setText(loaiTienTe.getName());
+                    } else {
+                        // Khởi tạo mặc định nếu null
+                        this.loaiTienTe = new LoaiTienTe();
+                        this.loaiTienTe.setName("VND");
+                        txtLoaiTienTe.setText("VND");
+                    }
+                });
                 xuLyThongKeSoLieuThuChi();
             }
         });
@@ -173,7 +195,7 @@ public class ChiTieuFragment extends Fragment {
         }
         txtTongChiTrongNgay.setText(numberFormat(String.valueOf(tongChi)));
         txtTongThuTrongNgay.setText(numberFormat(String.valueOf(tongThu)));
-        txtHieuThuChi.setText(numberFormat(String.valueOf(tongThu - tongChi)) + " " + loaiTienTe);
+        txtHieuThuChi.setText(numberFormat(String.valueOf(tongThu - tongChi)) + " " + (loaiTienTe != null ? loaiTienTe.getName() : "VND"));
     }
 
     //Tạo BarChart Dữ liệu chi trong ngày

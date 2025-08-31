@@ -13,6 +13,7 @@ public class LoaiTienTe {
     private String name;
 
     public LoaiTienTe() {
+        this.name = "VND"; // Giá trị mặc định
     }
 
     public LoaiTienTe(String name) {
