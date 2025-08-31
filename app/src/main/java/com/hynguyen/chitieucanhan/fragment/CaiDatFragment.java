@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -34,6 +35,8 @@ public class CaiDatFragment extends Fragment implements View.OnClickListener {
     private TextView txtDanhMuc;
     //Ví tiền
     private TextView txtViTien;
+    //Thực quỹ
+    private TextView txtThucQuy;
     //Loại tiền tệ
     private LiveData<LoaiTienTe> tienTeLiveData;
     private RelativeLayout rlLoaiTienTe;
@@ -55,7 +58,10 @@ public class CaiDatFragment extends Fragment implements View.OnClickListener {
         //Ví tiền
         txtViTien = view.findViewById(R.id.txtViTien);
         txtViTien.setOnClickListener(this);
-        //Loại tiền tệ
+        //Thực quỹ
+        txtThucQuy = view.findViewById(R.id.txtThucQuy);
+        txtThucQuy.setOnClickListener(this);
+        //
         txtDangxuat = view.findViewById(R.id.txtDangxuat);
         txtDangxuat.setOnClickListener(this);
         //
@@ -91,6 +97,10 @@ public class CaiDatFragment extends Fragment implements View.OnClickListener {
                 break;
             case R.id.txtViTien:
                 startActivity(new Intent(getActivity(), ViTienActivity.class));
+                break;
+            case R.id.txtThucQuy:
+                // TODO: Thêm Activity hoặc xử lý cho Thực quỹ
+                Toast.makeText(getContext(), "Chức năng Thực quỹ đang được phát triển", Toast.LENGTH_SHORT).show();
                 break;
             case R.id.rlLoaiTienTe:
                 showBottomSheetLoaiTienTe();

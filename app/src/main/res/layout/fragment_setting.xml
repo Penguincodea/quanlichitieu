@@ -41,6 +41,19 @@
                 app:drawableStartCompat="@drawable/ic_wallet"
                 app:drawableTint="@color/color_icon_checked" />
 
+            <TextView
+                android:id="@+id/txtThucQuy"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:drawablePadding="10dp"
+                android:gravity="center_vertical"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:text="Thực quỹ"
+                app:drawableEndCompat="@drawable/ic_right"
+                app:drawableStartCompat="@drawable/cat_pigbank"
+                app:drawableTint="@color/color_icon_checked" />
+
             <RelativeLayout
                 android:id="@+id/rlLoaiTienTe"
                 android:layout_width="match_parent"
